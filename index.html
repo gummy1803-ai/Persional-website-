@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="background-color: #0f0f23;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="Hyperspeed.css">
+    <link rel="stylesheet" href="Galaxy.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/postprocessing@6.28.7/build/postprocessing.min.js"></script>
+</head>
+<body style="background-color: #0f0f23;">
+    <!-- Galaxy背景 -->
+    <div id="galaxy-bg"></div>
+    <!-- Hyperspeed背景 -->
+    <div id="hyperspeed-bg"></div>
+    <!-- 编辑模式密码输入 -->
+    <div id="edit-mode-modal" class="modal">
+        <div class="modal-content">
+            <h3>编辑模式</h3>
+            <p>请输入密码进入编辑模式</p>
+            <input type="password" id="edit-password" placeholder="输入密码">
+            <div class="modal-buttons">
+                <button id="cancel-edit">取消</button>
+                <button id="submit-edit">确定</button>
+            </div>
+            <p id="password-error" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- 编辑模式工具栏 -->
+    <div id="edit-toolbar" class="edit-toolbar">
+        <div class="container">
+            <div class="toolbar-left">
+                <span>编辑模式</span>
+            </div>
+            <div class="toolbar-right">
+                <button id="save-changes">保存更改</button>
+                <button id="exit-edit">退出编辑</button>
+            </div>
+        </div>
+    </div>
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar">
+        <div class="container">
+            <a href="#home" class="logo">个人简历</a>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#about">关于我</a>
+                <a href="#experience">工作经历</a>
+                <a href="#education">教育背景</a>
+                <a href="#skills">技能</a>
+                <a href="#projects">作品集</a>
+                <button id="enter-edit-mode" class="btn secondary">编辑模式</button>
+            </div>
+            <div class="mobile-menu">
+                <button id="menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页/个人简介 -->
+    <section id="home" class="home">
+        <div class="container">
+            <div class="profile">
+                <div class="profile-img">
+                    <img id="profile-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20headshot%20of%20a%20tech%20professional%2C%20clean%20background%2C%20neutral%20expression&image_size=square" alt="个人头像">
+                    <input type="file" id="image-upload" class="image-upload" accept="image/*">
+                    <label for="image-upload" class="image-upload-label">
+                        <i class="fas fa-camera"></i>
+                        <span>更换头像</span>
+                    </label>
+                </div>
+                <div class="profile-info">
+                    <h1>张明</h1>
+                    <h2>前端开发工程师</h2>
+                    <div class="profile-meta">
+                        <span><i class="fas fa-envelope"></i> zhangming@example.com</span>
+                        <span><i class="fas fa-phone"></i> 138****1234</span>
+                        <span><i class="fas fa-birthday-cake"></i> 1995年6月15日</span>
+                        <span><i class="fas fa-id-card"></i> 前端开发工程师</span>
+                        <span><i class="fas fa-map-marker-alt"></i> 上海市浦东新区</span>
+                    </div>
+                    <p>专注于现代Web技术，拥有5年前端开发经验，擅长React、Vue等前端框架，热爱构建用户友好的界面和体验。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>关于我</h2>
+            <div class="about-grid">
+                <!-- 个人评价 -->
+                <div class="about-card">
+                    <h3><i class="fas fa-user"></i> 个人评价</h3>
+                    <p>我是一名充满激情的前端开发工程师，致力于创建美观、高效的Web应用。我拥有扎实的前端技术基础，包括HTML、CSS、JavaScript以及现代前端框架如React和Vue。</p>
+                    <p>在过去的5年里，我参与了多个大型项目的开发，从需求分析到最终部署，积累了丰富的经验。我注重代码质量和用户体验，善于解决复杂的技术问题。</p>
+                    <p>除了技术能力，我还具备良好的团队协作能力和沟通能力，能够与产品、设计和后端团队紧密合作，共同完成项目目标。</p>
+                </div>
+                <!-- MBTI -->
+                <div class="about-card">
+                    <h3><i class="fas fa-brain"></i> MBTI</h3>
+                    <div class="nbti-content">
+                        <div class="nbti-type">
+                            <span class="nbti-label">性格类型：</span>
+                            <span class="nbti-value">ENFJ</span>
+                        </div>
+                        <div class="nbti-description">
+                            <h4>主要特征</h4>
+                            <ul>
+                                <li>富有同情心，善于理解他人</li>
+                                <li>善于沟通表达，具有感染力</li>
+                                <li>天生的领导者，激励他人</li>
+                                <li>热情友好，重视人际关系</li>
+                            </ul>
+                        </div>
+                        <div class="nbti-description">
+                            <h4>职业倾向</h4>
+                            <ul>
+                                <li>适合教育、咨询、管理类工作</li>
+                                <li>喜欢帮助他人成长</li>
+                                <li>追求社会价值和人际和谐</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- 星座 -->
+                <div class="about-card">
+                    <h3><i class="fas fa-star"></i> 星座</h3>
+                    <div class="zodiac-content">
+                        <div class="zodiac-icon">♈</div>
+                        <div class="zodiac-name">白羊座</div>
+                        <div class="zodiac-date">3月21日 - 4月19日</div>
+                        <div class="zodiac-description">
+                            <h4>性格特点</h4>
+                            <p>热情开朗，积极向上，勇于尝试新事物。富有冒险精神，喜欢挑战自我。具有很强的领导能力和执行力，但有时可能过于冲动。</p>
+                        </div>
+                        <div class="zodiac-description">
+                            <h4>爱好</h4>
+                            <p>喜欢户外运动、旅行、探索未知领域。热衷于竞技类活动，享受胜利的喜悦。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="social-qr-codes">
+                <h3>扫码关注</h3>
+                <div class="qr-codes-grid">
+                    <div class="qr-code-item">
+                        <div class="qr-code-img">
+                            <img id="wechat-qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij7lm77uiIfC+/88PC90ZXh0Pjwvc3ZnPg==" alt="微信二维码">
+                            <input type="file" id="wechat-upload" class="qr-upload" accept="image/*">
+                            <label for="wechat-upload" class="qr-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </label>
+                        </div>
+                        <span class="qr-label">微信</span>
+                    </div>
+                    <div class="qr-code-item">
+                        <div class="qr-code-img">
+                            <img id="qq-qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij7lm77uiIfC+/88PC90ZXh0Pjwvc3ZnPg==" alt="QQ二维码">
+                            <input type="file" id="qq-upload" class="qr-upload" accept="image/*">
+                            <label for="qq-upload" class="qr-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </label>
+                        </div>
+                        <span class="qr-label">QQ</span>
+                    </div>
+                    <div class="qr-code-item">
+                        <div class="qr-code-img">
+                            <img id="douyin-qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij7lm77uiIfC+/88PC90ZXh0Pjwvc3ZnPg==" alt="抖音二维码">
+                            <input type="file" id="douyin-upload" class="qr-upload" accept="image/*">
+                            <label for="douyin-upload" class="qr-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </label>
+                        </div>
+                        <span class="qr-label">抖音</span>
+                    </div>
+                    <div class="qr-code-item">
+                        <div class="qr-code-img">
+                            <img id="xiaohongshu-qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij7lm77uiIfC+/88PC90ZXh0Pjwvc3ZnPg==" alt="小红书二维码">
+                            <input type="file" id="xiaohongshu-upload" class="qr-upload" accept="image/*">
+                            <label for="xiaohongshu-upload" class="qr-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </label>
+                        </div>
+                        <span class="qr-label">小红书</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2>经历展示</h2>
+
+            <!-- 校园经历 -->
+            <div class="experience-category">
+                <h3 class="category-title">
+                    <i class="fas fa-graduation-cap"></i> 校园经历
+                    <button class="add-experience-btn" onclick="addExperience('campus')" title="添加经历">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="experience-list" id="campus-experiences">
+                    <div class="experience-item editable-content" data-type="campus">
+                        <div class="experience-image">
+                            <img src="" alt="校园经历图片">
+                            <div class="image-upload-overlay" onclick="uploadExperienceImage(this)">
+                                <i class="fas fa-camera"></i>
+                                <span>上传图片</span>
+                            </div>
+                        </div>
+                        <div class="experience-details">
+                            <h4 contenteditable="true">学生会主席</h4>
+                            <p class="experience-org" contenteditable="true">XX大学学生会</p>
+                            <p class="experience-desc" contenteditable="true">组织策划多场校园活动，参与人数超过1000人。协调各部门工作，提升活动组织能力。</p>
+                            <p class="experience-period" contenteditable="true">2020年 - 2022年</p>
+                        </div>
+                        <button class="delete-experience-btn" onclick="deleteExperience(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 竞赛经历 -->
+            <div class="experience-category">
+                <h3 class="category-title">
+                    <i class="fas fa-trophy"></i> 竞赛经历
+                    <button class="add-experience-btn" onclick="addExperience('competition')" title="添加经历">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="experience-list" id="competition-experiences">
+                    <div class="experience-item editable-content" data-type="competition">
+                        <div class="experience-image">
+                            <img src="" alt="竞赛经历图片">
+                            <div class="image-upload-overlay" onclick="uploadExperienceImage(this)">
+                                <i class="fas fa-camera"></i>
+                                <span>上传图片</span>
+                            </div>
+                        </div>
+                        <div class="experience-details">
+                            <h4 contenteditable="true">全国大学生程序设计竞赛</h4>
+                            <p class="experience-org" contenteditable="true">国家级竞赛</p>
+                            <p class="experience-desc" contenteditable="true">获得全国二等奖，锻炼了算法能力和团队协作精神。</p>
+                            <p class="experience-period" contenteditable="true">2022年</p>
+                        </div>
+                        <button class="delete-experience-btn" onclick="deleteExperience(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实习经历 -->
+            <div class="experience-category">
+                <h3 class="category-title">
+                    <i class="fas fa-briefcase"></i> 实习经历
+                    <button class="add-experience-btn" onclick="addExperience('internship')" title="添加经历">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="experience-list" id="internship-experiences">
+                    <div class="experience-item editable-content" data-type="internship">
+                        <div class="experience-image">
+                            <img src="" alt="实习经历图片">
+                            <div class="image-upload-overlay" onclick="uploadExperienceImage(this)">
+                                <i class="fas fa-camera"></i>
+                                <span>上传图片</span>
+                            </div>
+                        </div>
+                        <div class="experience-details">
+                            <h4 contenteditable="true">前端开发实习生</h4>
+                            <p class="experience-org" contenteditable="true">XX科技有限公司</p>
+                            <p class="experience-desc" contenteditable="true">参与公司核心产品的前端开发，使用React和Vue框架。</p>
+                            <p class="experience-period" contenteditable="true">2023年 - 2024年</p>
+                        </div>
+                        <button class="delete-experience-btn" onclick="deleteExperience(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section id="education" class="education">
+        <div class="container">
+            <h2>教育背景</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>计算机科学与技术</h3>
+                        <h4>北京大学</h4>
+                        <p class="period">2015年 - 2019年</p>
+                        <p>学士学位，主修计算机科学，辅修软件工程</p>
+                        <p>获得校级奖学金两次，优秀毕业生称号</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2>技能</h2>
+
+            <!-- 技术技能 -->
+            <div class="skill-category">
+                <h3 class="category-title">
+                    <i class="fas fa-code"></i> 技术技能
+                    <button class="add-skill-btn" onclick="addSkill('tech')" title="添加技能">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="skills-grid" id="tech-skills">
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">HTML/CSS</h4>
+                            <p contenteditable="true">熟练掌握HTML5和CSS3，能够实现响应式布局和动画效果</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fab fa-js"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">JavaScript</h4>
+                            <p contenteditable="true">深入理解ES6+特性，熟悉异步编程和DOM操作</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">React</h4>
+                            <p contenteditable="true">熟悉React生态系统，能构建单页应用和组件库</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fab fa-vuejs"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">Vue</h4>
+                            <p contenteditable="true">掌握Vue2/Vue3全家桶，有实际项目开发经验</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fab fa-node-js"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">Node.js</h4>
+                            <p contenteditable="true">能够开发后端API服务和Express/Koa应用</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fab fa-git-alt"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">Git</h4>
+                            <p contenteditable="true">熟练使用Git进行版本控制和团队协作</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 软技能 -->
+            <div class="skill-category">
+                <h3 class="category-title">
+                    <i class="fas fa-users"></i> 软技能
+                    <button class="add-skill-btn" onclick="addSkill('soft')" title="添加技能">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="skills-grid" id="soft-skills">
+                    <div class="skill-card editable-content" data-type="soft">
+                        <div class="skill-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">团队协作</h4>
+                            <p contenteditable="true">善于与团队成员沟通协作，共同完成项目目标</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="soft">
+                        <div class="skill-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">沟通能力</h4>
+                            <p contenteditable="true">能够清晰表达想法，积极倾听他人意见</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="soft">
+                        <div class="skill-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">问题解决</h4>
+                            <p contenteditable="true">具备快速定位和解决技术问题的能力</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="soft">
+                        <div class="skill-icon">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">学习能力</h4>
+                            <p contenteditable="true">对新技术有强烈兴趣，学习速度快</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 语言能力 -->
+            <div class="skill-category">
+                <h3 class="category-title">
+                    <i class="fas fa-language"></i> 语言能力
+                    <button class="add-skill-btn" onclick="addSkill('language')" title="添加技能">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="skills-grid" id="language-skills">
+                    <div class="skill-card editable-content" data-type="language">
+                        <div class="skill-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">中文</h4>
+                            <p contenteditable="true">母语水平</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="language">
+                        <div class="skill-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">英语</h4>
+                            <p contenteditable="true">CET-6，能够阅读英文文档和技术资料</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品集 -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>作品集</h2>
+
+            <div class="projects-grid" id="projects-list">
+                <!-- 图片类型作品 -->
+                <div class="project-card editable-content" data-type="image">
+                    <div class="project-media">
+                        <img class="project-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20web%20application%20interface%2C%20dashboard%20design&image_size=landscape_16_9" alt="项目图片">
+                        <div class="project-type-badge">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 contenteditable="true">企业管理系统</h3>
+                        <p contenteditable="true">使用React和TypeScript开发的企业内部管理系统，包含用户管理、数据统计、权限控制等功能。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Ant Design</span>
+                        </div>
+                    </div>
+                    <button class="delete-project-btn" onclick="deleteProject(this)" title="删除">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+
+                <!-- 链接类型作品 -->
+                <div class="project-card editable-content" data-type="link">
+                    <div class="project-media project-link-preview">
+                        <i class="fas fa-link"></i>
+                        <input type="url" class="project-link-input" placeholder="输入链接地址" contenteditable="true" value="https://example.com">
+                        <div class="project-type-badge">
+                            <i class="fas fa-link"></i>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 contenteditable="true">电商网站</h3>
+                        <p contenteditable="true">基于Vue.js开发的电商网站，支持商品浏览、购物车、支付等功能。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Vue</span>
+                            <span class="tech-tag">Vuex</span>
+                            <span class="tech-tag">Element UI</span>
+                        </div>
+                        <a href="https://example.com" class="project-link-btn" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> 访问链接
+                        </a>
+                    </div>
+                    <button class="delete-project-btn" onclick="deleteProject(this)" title="删除">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+
+                <!-- PPT类型作品 -->
+                <div class="project-card editable-content" data-type="ppt">
+                    <div class="project-media project-ppt-preview">
+                        <i class="fas fa-file-powerpoint"></i>
+                        <span class="ppt-label">PPT</span>
+                        <div class="project-type-badge">
+                            <i class="fas fa-file-powerpoint"></i>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 contenteditable="true">产品设计提案</h3>
+                        <p contenteditable="true">产品设计提案PPT，包含市场分析、用户研究、设计方案等内容。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">PPT</span>
+                            <span class="tech-tag">设计</span>
+                            <span class="tech-tag">提案</span>
+                        </div>
+                        <button class="project-ppt-btn" onclick="uploadPPT(this)">
+                            <i class="fas fa-upload"></i> 上传PPT
+                        </button>
+                    </div>
+                    <button class="delete-project-btn" onclick="deleteProject(this)" title="删除">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 添加作品按钮 -->
+            <div class="add-project-container">
+                <button class="add-project-btn" onclick="showAddProjectOptions()">
+                    <i class="fas fa-plus"></i> 添加作品
+                </button>
+                <div class="add-project-options" id="addProjectOptions">
+                    <button onclick="addProject('image')">
+                        <i class="fas fa-image"></i> 图片
+                    </button>
+                    <button onclick="addProject('link')">
+                        <i class="fas fa-link"></i> 链接
+                    </button>
+                    <button onclick="addProject('ppt')">
+                        <i class="fas fa-file-powerpoint"></i> PPT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 个人简历网站. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="LoginAnimation.js"></script>
+    <script src="script.js"></script>
+    <script src="GalaxyBackground.js"></script>
+</body>
+</html>
